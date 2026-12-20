@@ -6,7 +6,9 @@ Inspired by [herdr-middle-earth](https://github.com/joaovitorwoliveira/herdr-mid
 
 > Unofficial fan project, not affiliated with or endorsed by Lucasfilm or Disney. See [NOTICE](NOTICE).
 
-![Preview](layouts/star-wars.png)
+![Preview](preview.png)
+
+**Install [Herdr Power Tools](https://github.com/stefanoginella/herdr-powertools) first.** Then clone this repo and run `./install.sh`.
 
 ## Hangar Bay
 
@@ -16,12 +18,13 @@ A strip above the terminals where every agent builds its own starfighter.
 - **Needs you:** the agent puts its tools down, raises a hand, and a red **?** flashes. These bays move to the front.
 - **Done:** the ship lifts off its landing gear with its engines lit.
 - **Idle:** the agent dozes or tinkers.
+- **Ships:** X-wing, TIE fighter, Star Destroyer, Death Star or light fighter, depending on the character.
 - Click a bay to jump to that agent. Herdr reports state and time, not real task progress, so the bar shows time worked and pauses while an agent waits for you.
 
 ## What it adds
 
 - **The Hangar:** a sidebar strip where every agent is an animated pixel character. Click one to go to it.
-  - Cast: Jedi Knight, Rebel Pilot, Smuggler, Bounty Hunter, Wookiee, Protocol Droid, Astromech. In dark mode the Sith Lord and the Stormtrooper join the draw.
+  - Cast (15, all in both modes): Jedi Knight, Sith Lord, Rebel Pilot, Smuggler, Bounty Hunter, Stormtrooper, Wookiee, Protocol Droid, Astromech, Dark Lord, The Emperor, Rebel Princess, Ewok, Ball Droid, Power Droid. A repeat swaps to an unused character.
   - **Working:** sabers swing, blasters fire, droids blink. The mood moves from "On patrol" to "In hyperspace" (10 min), "In the Outer Rim" (30 min) and "Beyond the Unknown Regions" (1 h).
   - **Idle:** eyes closed, "Standing by". **Blocked:** a red `!`, "Awaiting orders". **Done:** a medal, "Mission complete".
   - **Rare editions (10%):** Jedi Master, Sith Inquisitor, Gold Squadron Leader, The Gambler, Chrome Hunter, Shadow Trooper, Elder Wookiee, Silver Protocol Droid, Red Astromech.

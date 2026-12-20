@@ -33,6 +33,12 @@ const LINES = {
   wookiee: { done: (n) => `${n} roars in triumph`, blocked: (n) => `${n} growls for your help` },
   protocol: { done: (n) => `${n}: we're finished! How wonderful`, blocked: (n) => `${n}: oh dear, I need your assistance` },
   astromech: { done: (n) => `${n} whistles happily: task done`, blocked: (n) => `${n} beeps urgently for you` },
+  darklord: { done: (n) => `${n}: the task is complete. Impressive. Most impressive`, blocked: (n) => `${n} finds your lack of answers disturbing` },
+  emperor: { done: (n) => `${n}: everything has gone as I foresaw`, blocked: (n) => `${n} summons you` },
+  princess: { done: (n) => `${n}: the plans are delivered`, blocked: (n) => `${n}: help me, you're my only hope` },
+  ewok: { done: (n) => `${n} dances a victory dance`, blocked: (n) => `${n} chatters for your help` },
+  balldroid: { done: (n) => `${n} rolls a happy circle: done`, blocked: (n) => `${n} bleeps and waits for you` },
+  powerdroid: { done: (n) => `${n}: gonk. Fully charged, task done`, blocked: (n) => `${n}: gonk? Needs your input` },
 };
 
 function heroToast(p) {

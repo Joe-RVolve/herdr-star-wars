@@ -405,40 +405,60 @@
               },
               "children": [
                 {
-                  "id": "main",
-                  "type": "block",
-                  "background": {
-                    "image": "backgrounds/star-wars/day-town.png",
-                    "fit": "cover"
-                  },
-                  "content": {
-                    "tab": "active",
-                    "pane": {
-                      "gap": 1,
-                      "background": "#00000000",
-                      "border": {
-                        "width": 1,
-                        "color": "background"
+                  "id": "deck",
+                  "type": "column",
+                  "children": [
+                    {
+                      "id": "hangar-bay",
+                      "type": "block",
+                      "size": {
+                        "px": 128
                       },
-                      "focus": {
-                        "width": 1,
-                        "color": "accent"
+                      "background": {
+                        "image": "backgrounds/star-wars/bay-2.png",
+                        "fit": "cover"
                       },
-                      "focus_lone": false,
-                      "veil": 0.3,
-                      "lone": true,
-                      "header": {
-                        "content": {
-                          "mod": "pane-names",
-                          "props": {
-                            "terminalHistory": true
+                      "content": {
+                        "mod": "hangar-bay"
+                      }
+                    },
+                    {
+                      "id": "main",
+                      "type": "block",
+                      "background": {
+                        "image": "backgrounds/star-wars/day-town.png",
+                        "fit": "cover"
+                      },
+                      "content": {
+                        "tab": "active",
+                        "pane": {
+                          "gap": 1,
+                          "background": "#00000000",
+                          "border": {
+                            "width": 1,
+                            "color": "background"
+                          },
+                          "focus": {
+                            "width": 1,
+                            "color": "accent"
+                          },
+                          "focus_lone": false,
+                          "veil": 0.3,
+                          "lone": true,
+                          "header": {
+                            "content": {
+                              "mod": "pane-names",
+                              "props": {
+                                "terminalHistory": true
+                              }
+                            },
+                            "program_background": true,
+                            "height": 32
                           }
-                        },
-                        "program_background": true,
-                        "height": 32
+                        }
                       }
                     }
-                  }
+                  ]
                 },
                 {
                   "id": "panel",

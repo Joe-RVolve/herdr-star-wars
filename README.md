@@ -8,6 +8,16 @@ Inspired by [herdr-middle-earth](https://github.com/joaovitorwoliveira/herdr-mid
 
 ![Preview](layouts/star-wars.png)
 
+## Hangar Bay
+
+A strip above the terminals where every agent builds its own starfighter.
+
+- **Working:** the agent repairs its ship with sparks flying. The ship grows with the time spent working: frame, hull, wings, engines and cockpit, then paint (about 45 minutes for a full build).
+- **Needs you:** the agent puts its tools down, raises a hand, and a red **?** flashes. These bays move to the front.
+- **Done:** the ship lifts off its landing gear with its engines lit.
+- **Idle:** the agent dozes or tinkers.
+- Click a bay to jump to that agent. Herdr reports state and time, not real task progress, so the bar shows time worked and pauses while an agent waits for you.
+
 ## What it adds
 
 - **The Hangar:** a sidebar strip where every agent is an animated pixel character. Click one to go to it.

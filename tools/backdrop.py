@@ -271,6 +271,33 @@ def night(w=W, h=H, s=1.0, seed=11):
     return c
 
 
+def bay(w=2400, h=260):
+    """The hangar bay strip: steel wall, ribs, ceiling lights and a marked deck."""
+    c = Canvas(w, h)
+    floor = int(h * 0.94)  # deck kept to the bottom edge, under the labels and progress bars
+    for y in range(h):
+        col = mix(rgb("#2c313c"), rgb("#1f232b"), y / floor) if y < floor else mix(rgb("#3a3f4a"), rgb("#2e323b"), (y - floor) / (h - floor))
+        c.buf[y * w * 3:(y + 1) * w * 3] = bytes(col) * w
+    for x in range(0, w, 140):                       # wall ribs
+        for y in range(0, floor):
+            for dx in range(10):
+                c.blend(x + dx, y, rgb("#383e4a") if dx < 7 else rgb("#191c22"), 0.9)
+    for y in (int(h * 0.30), int(h * 0.55)):          # panel seams
+        for x in range(w):
+            c.blend(x, y, rgb("#171a20"), 0.7)
+    for x in range(70, w, 280):                       # ceiling lights and their glow
+        for y in range(0, 10):
+            for dx in range(-36, 36):
+                c.blend(x + dx, y, rgb("#cfe4ff"), 0.85)
+        for y in range(10, 90):
+            for dx in range(-70, 70):
+                c.blend(x + dx, y, rgb("#8fb4d8"), 0.10 * (1 - (y - 10) / 80) * (1 - abs(dx) / 70))
+    for x in range(w):                                # hazard edge on the deck
+        for y in range(floor, floor + 6):
+            c.set(x, y, rgb("#d8a830") if ((x + y) // 14) % 2 == 0 else rgb("#22252c"))
+    return c
+
+
 if __name__ == "__main__":
     out = os.path.join(ROOT, "backgrounds", "star-wars")
     os.makedirs(out, exist_ok=True)
@@ -279,6 +306,9 @@ if __name__ == "__main__":
         img = make()
         write_png(os.path.join(out, f"{name}.png"), W, H, img.rows())
         print("ok", name, file=sys.stderr)
+    strip = bay()
+    write_png(os.path.join(out, "bay-2.png"), strip.w, strip.h, strip.rows())
+    print("ok bay", file=sys.stderr)
     # Preview: night on the left half, day on the right, the cast in front.
     pw, ph = 480, 300
     pre = Canvas(pw, ph)

@@ -9,7 +9,7 @@ HERDR_HOME="${HERDR_APP_HOME:-$HOME/.config/herdr-app}"
 STAMP="$(date +%Y%m%d-%H%M%S)"
 BACKUP="$HERDR_HOME/backups/star-wars-$STAMP"
 LAYOUT="star-wars"
-MODS=(hangar holonet-toast)
+MODS=(hangar hangar-bay holonet-toast)
 THEMES=(rebel empire)
 
 fail() { echo "install.sh: $*" >&2; exit 1; }

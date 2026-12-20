@@ -17,7 +17,8 @@ DISPLAY = 36  # must match SPRITE_SIZE in hangar/main.js
 
 OUTLINE = "#14121a"
 BASE = {"o": OUTLINE, "s": "#f0c8a0", "S": "#c99a74", "k": "#1b1b22", "K": "#a8785a", "m": "#a8604a",
-        "j": "#f0c8a0", "Z": "#9fb8ff", "!": "#ff3b30", "y": "#f5c542", "Y": "#c8901a", "r": "#d8402a"}
+        "j": "#f0c8a0", "Z": "#9fb8ff", "!": "#ff3b30", "y": "#f5c542", "Y": "#c8901a", "r": "#d8402a",
+        "~": "#8a8f9a", "*": "#fff2a0"}
 
 
 def pad(piece, left):
@@ -64,6 +65,25 @@ FUR = ["..oooooo..", ".oFFFFFFo.", "oFFFFFFFFo", "oFfFFFFfFo", "oFkfFFfkFo",
 DROID = ["..oooooo..", ".oGGGGGGo.", "oGGGGGGGGo", "oGgGGGGgGo", "oGkkGGkkGo",
          "oGkkGGkkGo", "oGGGGGGGGo", "oGGGooGGGo", ".oGGGGGGo.", "..ooGGoo.."]
 
+
+DARKLORD = ["..oooooo..", ".oNNNNNNo.", "oNNNNNNNNo", "oNvvNNvvNo", "oNvvNNvvNo",
+            "oNNNqqNNNo", "oNNqqqqNNo", "NNNqqqqNNN", "NNNNqqNNNN", "oooooooooo"]
+PRINCESS = ["..oooooo..", ".ohhhhhho.", "ohhhhhhhho", "hhssssssoh", "hhksssskhh",
+            "hhsssssshh", "ohssmmssho", ".osssssso.", "..oooooo..", "...oTTo..."]
+EWOK = ["..E....E..", ".oEEEEEEo.", "oEEEEEEEEo", "oEffffffEo", "oFfkffkfFo",
+        "oFffnnffFo", "oFffffffFo", ".oFFFFFFo.", "..oFFFFo..", "...oFFo..."]
+BALL = ["." * 24] * 6 + [pad(r, 6) for r in [
+    "....oooo....", "...oWWkWo...", "...oOOOOo...", "....oooo....", "..oooooooo..", ".oWWOOOOWWo.",
+    "oWWOWWWWOWWo", "oWOWWkkWWOWo", "oWOWkPPkWOWo", "oWOWkPPkWOWo", "oWOWWkkWWOWo", "oWWOWWWWOWWo",
+    ".oWWOOOOWWo.", "..oooooooo.."]] + ["." * 24] * 4
+POWER = ["." * 24] * 5 + [pad(r, 6) for r in [
+    "..oooooooo..", ".oGGGGGGGGo.", ".oGkkGGkkGo.", ".oGGGGGGGGo.", "oGGGGGGGGGGo", "oGPPPPPPPPGo",
+    "oGGGGGGGGGGo", "oGPPPPPPPPGo", "oGGGGGGGGGGo", "oGPPPPPPPPGo", "oGGGGGGGGGGo", ".oooooooooo.",
+    "..oLo..oLo..", "..oLo..oLo..", ".ooLo..oLoo.", ".oooo..oooo."]] + ["." * 24] * 3
+FORCE_ARM = [(18, 13, "o"), (19, 13, "o"), (18, 14, "A"), (19, 14, "A"), (20, 14, "j"), (18, 15, "o"), (19, 15, "o")]
+FORCE_1 = [(21, 13, "Z"), (22, 14, "U"), (23, 13, "Z"), (21, 15, "U"), (22, 16, "Z")]
+FORCE_2 = [(21, 14, "U"), (22, 13, "Z"), (23, 15, "U"), (22, 15, "Z"), (23, 12, "U")]
+
 # ---------- torso (12 wide, 7 tall) and legs (12 wide, 5 tall) ----------
 TORSO = ["..ooTTTToo..", ".oAATTTTAAo.", "oAAATTTTAAAo", "oAAoTTTToAAo",
          "oAAobbbboAAo", "ojjoTTTTojjo", ".oo.TTTT.oo."]
@@ -93,6 +113,15 @@ BOW_BOLT = [(21, 14, "x"), (22, 14, "X"), (23, 14, "X")]
 ARM_LEFT_UP = [(5, y, "A") for y in range(9, 15)] + [(4, y, "o") for y in range(9, 15)] + [(5, 8, "j")]
 ARM_RIGHT_UP = [(18, y, "A") for y in range(9, 15)] + [(19, y, "o") for y in range(9, 15)] + [(18, 8, "j")]
 ZZZ = [(18, 1, "Z"), (19, 1, "Z"), (20, 1, "Z"), (19, 2, "Z"), (18, 3, "Z"), (19, 3, "Z"), (20, 3, "Z")]
+# Hangar bay poses: a tool held out to the ship, and a hand raised for help.
+FIX = [(18, 13, "o"), (19, 13, "o"), (18, 14, "A"), (19, 14, "A"), (20, 14, "j"), (18, 15, "o"), (19, 15, "o"),
+       (21, 14, "~"), (22, 14, "~"), (22, 13, "~")]
+FIX_SPARK = [(23, 12, "*"), (23, 14, "y"), (22, 12, "y"), (23, 13, "*")]
+WAVE = [(18, 14, "A"), (18, 13, "A"), (19, 12, "A"), (19, 11, "A"), (20, 10, "A"), (20, 9, "A"), (21, 8, "j"),
+        (21, 7, "j"), (22, 7, "j"), (22, 8, "j")]
+ASTRO_FIX = [(18, 15, "L"), (19, 15, "L"), (20, 15, "~")]
+ASTRO_SPARK = [(21, 14, "*"), (21, 16, "y"), (22, 15, "*")]
+ASTRO_HELP = [(18, y, "L") for y in range(9, 15)] + [(18, 8, "R")]
 SPARK = [(19, 2, "Z"), (18, 3, "Z"), (20, 3, "Z"), (19, 4, "Z"), (21, 1, "Z")]
 
 BADGES = {
@@ -130,14 +159,33 @@ CHARS = {
                                  "b": "#9aa0aa", "j": "#c8962a", "K": "#8a6a20", "L": "#d4a434", "B": "#a8801a"}, "arms"),
     "astromech": (ASTRO, {**BASE, "D": "#c8ccd8", "W": "#f2f2f6", "P": "#2f5fb8", "L": "#e2e4ec", "K": "#55555f",
                           "k": "#1b1b22"}, "lights"),
+    "darklord": humanoid(DARKLORD, {"N": "#16161a", "v": "#3a3f48", "q": "#8a8f9a", "T": "#1a1a1e", "A": "#141418",
+                                    "b": "#9aa0aa", "j": "#141418", "K": "#3a3f48", "L": "#141418", "B": "#0a0a0c",
+                                    "i": "#b8bcc8", "k": "#3a3f48"}, "saber"),
+    "emperor": humanoid(HOOD, {"H": "#141418", "T": "#1e1e24", "A": "#141418", "b": "#2a2a30", "j": "#d8d0c8",
+                               "s": "#d8d0c8", "S": "#a89e94", "k": "#f5c518", "K": "#8a8078", "m": "#6a6058",
+                               "L": "#141418", "B": "#0a0a10", "U": "#6ab8ff"}, "force"),
+    "princess": humanoid(PRINCESS, {"h": "#5a3a1e", "T": "#f4f2ec", "A": "#ecebe4", "b": "#b8bcc8", "j": "#f0c8a0",
+                                    "L": "#f4f2ec", "B": "#c8c8c0", "g": "#3a3a44"}, "gun"),
+    "ewok": humanoid(EWOK, {"E": "#8a6a4a", "F": "#6a4a2a", "f": "#9a7a58", "n": "#2a1a10", "T": "#6a4a2a",
+                            "A": "#5a3e22", "b": "#8a6a4a", "j": "#5a3e22", "K": "#5a3e22", "L": "#5a3e22",
+                            "B": "#3a2a18", "g": "#7a5a3a"}, "bow"),
+    "balldroid": (BALL, {**BASE, "W": "#f2f0ea", "O": "#e8782a", "P": "#8a8f9a", "L": "#e2e4ec", "k": "#1b1b22",
+                         "K": "#55555f"}, "lights"),
+    "powerdroid": (POWER, {**BASE, "G": "#8a8f7a", "P": "#55585f", "L": "#55585f", "k": "#1b1b22", "K": "#3a3a40"},
+                   "lights"),
 }
+CHARS["darklord"] = (put(build(DARKLORD, TORSO, ROBE_LEGS), [(10, 14, "!"), (11, 14, "Z"), (12, 14, "y")]),
+                     CHARS["darklord"][1], "saber")
+CHARS["emperor"] = (build(HOOD, TORSO, ROBE_LEGS), CHARS["emperor"][1], "force")
+CHARS["princess"] = (build(PRINCESS, TORSO, ROBE_LEGS), CHARS["princess"][1], "gun")
 # The knight's leg row uses robe legs.
 CHARS["knight"] = (build(HOOD, TORSO, ROBE_LEGS), CHARS["knight"][1], "saber")
 CHARS["wookiee"] = (put(CHARS["wookiee"][0], [(9, 12, "q"), (10, 13, "q"), (11, 14, "q"), (12, 15, "q"), (13, 16, "q")]),
                     {**CHARS["wookiee"][1], "q": "#2a2a30"}, "bow")
 CHARS["sith"] = (build(HOOD, TORSO, ROBE_LEGS), CHARS["sith"][1], "saber")
 
-SABER = {"knight": ("#4aa8ff", "#c8e6ff"), "sith": ("#ff2a2a", "#ffc0c0")}
+SABER = {"knight": ("#4aa8ff", "#c8e6ff"), "sith": ("#ff2a2a", "#ffc0c0"), "darklord": ("#ff2a2a", "#ffc0c0")}
 BOLTS = {"X": "#ff5a3a", "x": "#ffc8a0"}
 
 # Rare editions: palette swaps.
@@ -152,6 +200,12 @@ RARE = {
     "protocol": {"G": "#c8ccd8", "g": "#8a8f9a", "T": "#c8ccd8", "A": "#b8bcc8", "L": "#b8bcc8", "B": "#8a8f9a",
                  "j": "#9aa0aa"},
     "astromech": {"P": "#c8302a"},
+    "darklord": {"N": "#8a8f9a", "v": "#1b1b22", "q": "#55585f", "T": "#2a2a30", "A": "#2a2a30"},
+    "emperor": {"H": "#8a1a1a", "A": "#8a1a1a", "T": "#6a1010", "L": "#8a1a1a"},
+    "princess": {"T": "#b8a8d8", "A": "#a898c8", "L": "#b8a8d8", "h": "#2a1a10"},
+    "ewok": {"E": "#d8d0c0", "F": "#4a3a2a", "T": "#4a3a2a", "A": "#3a2a1a"},
+    "balldroid": {"O": "#2a2a30", "W": "#3a3a42", "P": "#d8402a"},
+    "powerdroid": {"G": "#a8603a", "P": "#6a3a20"},
 }
 
 
@@ -188,12 +242,28 @@ def poses(name, rows, palette, kind):
         out["work"] = put(rows, ARM_RIGHT_UP)
         out["work-2"] = put(rows, ARM_LEFT_UP)
         idle_extra = ZZZ
-    else:  # astromech lights
+    elif kind == "force":
+        pal.setdefault("U", "#6ab8ff")
+        out["base"] = rows
+        out["work"] = put(rows, FORCE_ARM + FORCE_1)
+        out["work-2"] = put(rows, FORCE_ARM + FORCE_2)
+        idle_extra = ZZZ
+    else:  # droids: lights
         pal.update({"R": "#ff3b30", "U": "#6ab8ff"})
         out["base"] = rows
         out["work"] = swap(rows, "k", "R")
         out["work-2"] = swap(swap(rows, "k", "U"), "P", "U")
         idle_extra = ZZZ
+    if kind == "lights":
+        out["fix"] = put(rows, ASTRO_FIX)
+        out["fix-2"] = put(rows, ASTRO_FIX + ASTRO_SPARK)
+        out["help"] = put(swap(rows, "k", "R"), ASTRO_HELP)
+        out["help-2"] = put(rows, ASTRO_HELP[:-1] + [(18, 8, "y")])
+    else:
+        out["fix"] = put(rows, FIX)
+        out["fix-2"] = put(rows, FIX + FIX_SPARK)
+        out["help"] = put(rows, ARM_RIGHT_UP + [(18, 7, "j"), (19, 7, "j"), (19, 8, "j"), (18, 6, "o"), (19, 6, "o")])
+        out["help-2"] = put(rows, WAVE)
     closed = swap(out["base"], "k", "K")
     out["idle"] = closed
     out["idle-2"] = put(closed, idle_extra)
@@ -261,7 +331,7 @@ if __name__ == "__main__":
             write_png(os.path.join(BANNER_DIR, key + ".png"), SIZE * 5, SIZE * 5, raster(grid, pal, 5))
     # Contact sheet for review: every pose of every character.
     names = list(CHARS)
-    pose_names = ["", "-work", "-work-2", "-idle", "-idle-2", "-blocked", "-done"]
+    pose_names = ["", "-work", "-work-2", "-idle", "-idle-2", "-blocked", "-done", "-fix", "-fix-2", "-help", "-help-2"]
     scale, cell = 4, SIZE * 4 + 8
     sheet_rows = []
     bg = hex_rgba("#20222c")

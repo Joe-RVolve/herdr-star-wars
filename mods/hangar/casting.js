@@ -1,16 +1,21 @@
 // Who each agent is. Shared with holonet-toast through shared state.
 
-export const LIGHT_SIDE = ["knight", "pilot", "smuggler", "hunter", "wookiee", "protocol", "astromech"];
-// Join the draw only for agents that start while the system is dark.
-export const DARK_SIDE = ["sith", "trooper"];
+export const LIGHT_SIDE = ["knight", "pilot", "smuggler", "hunter", "wookiee", "protocol", "astromech",
+  "princess", "ewok", "balldroid", "powerdroid"];
+export const DARK_SIDE = ["sith", "trooper", "darklord", "emperor"];
+// Everyone serves in both appearances, so a big fleet repeats nobody until all 15 are cast.
+export const ROSTER = [...LIGHT_SIDE, ...DARK_SIDE];
 export const NAMES = {
   knight: "Jedi Knight", sith: "Sith Lord", pilot: "Rebel Pilot", smuggler: "Smuggler", hunter: "Bounty Hunter",
   trooper: "Stormtrooper", wookiee: "Wookiee", protocol: "Protocol Droid", astromech: "Astromech",
+  darklord: "Dark Lord", emperor: "The Emperor", princess: "Rebel Princess", ewok: "Ewok", balldroid: "Ball Droid",
+  powerdroid: "Power Droid",
 };
 export const RARE_NAMES = {
   knight: "Jedi Master", sith: "Sith Inquisitor", pilot: "Gold Squadron Leader", smuggler: "The Gambler",
   hunter: "Chrome Hunter", trooper: "Shadow Trooper", wookiee: "Elder Wookiee", protocol: "Silver Protocol Droid",
-  astromech: "Red Astromech",
+  astromech: "Red Astromech", darklord: "Chrome Dark Lord", emperor: "Crimson Emperor", princess: "Senator Princess",
+  ewok: "Ewok Chief", balldroid: "Shadow Ball Droid", powerdroid: "Rusty Power Droid",
 };
 export const RARE_CHANCE = 0.1;
 export const CAST_KEY = "hangar.cast";
@@ -35,7 +40,7 @@ export function pickHero(pool, taken, random = Math.random) {
   return choices[Math.floor(random() * choices.length)];
 }
 
-const KNOWN = new Set([...LIGHT_SIDE, ...DARK_SIDE]);
+const KNOWN = new Set(ROSTER);
 
 // Each agent keeps the character it got first. Only a fresh casting may draw a rare edition.
 export function castFor(list, all, dark, shared, setShared, random = Math.random) {
@@ -52,11 +57,23 @@ export function castFor(list, all, dark, shared, setShared, random = Math.random
   for (const a of list) {
     if (KNOWN.has(cast[a.address])) continue;
     const taken = list.map((b) => cast[b.address]).filter(Boolean);
-    const hero = pickHero(dark ? [...DARK_SIDE, ...LIGHT_SIDE] : LIGHT_SIDE, taken, random);
+    const hero = pickHero(ROSTER, taken, random);
     cast[a.address] = hero;
     changed = true;
     if (random() < RARE_CHANCE) { rare[a.address] = true; rareChanged = true; }
     else if (rare[a.address]) { delete rare[a.address]; rareChanged = true; }
+  }
+  // No repeats while a character sits unused: a later duplicate swaps to a free one.
+  const free = ROSTER.filter((h) => !list.some((b) => cast[b.address] === h));
+  const seen = new Set();
+  for (const a of list) {
+    const hero = cast[a.address];
+    if (!seen.has(hero)) { seen.add(hero); continue; }
+    if (!free.length) break;
+    const pick = free.splice(Math.floor(random() * free.length), 1)[0];
+    cast[a.address] = pick;
+    seen.add(pick);
+    changed = true;
   }
   if (changed) setShared(CAST_KEY, cast);
   if (rareChanged) setShared(RARE_KEY, rare);

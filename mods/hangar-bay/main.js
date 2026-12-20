@@ -1,6 +1,6 @@
 // The Hangar Bay: a strip above the terminals where every agent builds its own starfighter.
 // The ship grows with the time the agent has spent working (frame, hull, wings, engines, paint)
-// and lifts off when the agent is done. An agent that needs Joe puts down its tools and waves.
+// and lifts off when the agent is done. An agent that needs you puts down its tools and waves.
 // Idle agents doze or tinker. Click a bay to go to that agent.
 // Characters come from the sidebar hangar's casting (shared "hangar.cast"), so they match.
 
@@ -50,7 +50,7 @@ export default class HangarBay extends View {
     for (const a of list) seen[a.address] = track(this.records[a.address], a, now);
     this.records = seen;
 
-    // Who needs Joe first, then the busy ones, so they stay in view when the strip runs out of room.
+    // Who needs you first, then the busy ones, so they stay in view when the strip runs out of room.
     const ORDER = { blocked: 0, working: 1, done: 2, idle: 3 };
     list.sort((a, b) => (ORDER[a.status] ?? 4) - (ORDER[b.status] ?? 4) || (a.since ?? 0) - (b.since ?? 0));
     const big = list.length <= 6;
@@ -67,7 +67,7 @@ export default class HangarBay extends View {
       const hero = who ? HERO_OF_SPRITE(who.sprite) : "astromech";
       const period = a.status === "working" ? WORK_PERIOD : a.status === "blocked" ? HELP_PERIOD : IDLE_PERIOD;
       const name = who?.name ?? a.tab_name ?? "Agent";
-      const label = a.status === "done" ? "Ready to launch" : a.status === "blocked" ? "Needs Joe" :
+      const label = a.status === "done" ? "Ready to launch" : a.status === "blocked" ? "Needs you" :
         a.status === "idle" ? "Standing by" : `Stage ${stage + 1}/5`;
       const tip = [`${name} · ${moodOf(a.status, worked)}`, `Building a ${shipNameOf(hero)} · worked ${clock(worked)}`,
         [a.space_name, a.tab_name].filter(Boolean).join(" · ")].filter(Boolean).join("\n");
@@ -99,7 +99,7 @@ export default class HangarBay extends View {
           .child(div().flex_none().w(36).text_size(9.5).text_color(DIM).child(clock(worked))));
     };
 
-    const title = waiting ? `HANGAR BAY · ${waiting} waiting on Joe` : "HANGAR BAY";
+    const title = waiting ? `HANGAR BAY · ${waiting} waiting on you` : "HANGAR BAY";
     return v_flex().size_full().px(12).pt(4).gap(2).overflow_hidden()
       .child(div().flex_none().text_size(10).font_semibold().text_color(waiting ? ALERT : DIM).child(title))
       .when(list.length > 0, (el) => el.child(h_flex().gap(6).items_end().children(list.map(bay))))

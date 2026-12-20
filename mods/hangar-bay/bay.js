@@ -1,6 +1,6 @@
 // Pure rules for the hangar bay: how far along each agent's starfighter is.
 // Herdr says what state an agent is in and since when, not how close its task is to done,
-// so the ship tracks time spent working: the clock stops while it waits on Joe.
+// so the ship tracks time spent working: the clock stops while it waits on you.
 
 const MINUTE = 60 * 1000;
 export const FULL_BUILD = 45 * MINUTE;

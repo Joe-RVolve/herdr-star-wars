@@ -1,0 +1,7 @@
+{
+  "sounds": {
+    "enabled": true,
+    "done": "mods/hangar/sounds/done.mp3",
+    "blocked": "mods/hangar/sounds/blocked.mp3"
+  }
+}

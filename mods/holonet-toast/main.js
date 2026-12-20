@@ -39,6 +39,9 @@ const LINES = {
   ewok: { done: (n) => `${n} dances a victory dance`, blocked: (n) => `${n} chatters for your help` },
   balldroid: { done: (n) => `${n} rolls a happy circle: done`, blocked: (n) => `${n} bleeps and waits for you` },
   powerdroid: { done: (n) => `${n}: gonk. Fully charged, task done`, blocked: (n) => `${n}: gonk? Needs your input` },
+  yoda: { done: (n) => `Finished, the task is. Pleased, ${n} is`, blocked: (n) => `Your help, ${n} needs. Hmm` },
+  mandalorian: { done: (n) => `${n}: the job is done. This is the way`, blocked: (n) => `${n} waits for your word` },
+  gungan: { done: (n) => `${n}: wesa done! Bombad`, blocked: (n) => `${n}: meesa need yousa help` },
 };
 
 function heroToast(p) {

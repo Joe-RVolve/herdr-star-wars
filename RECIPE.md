@@ -15,9 +15,9 @@ Left to right, top to bottom:
 - **Terminals:** `terminal_opacity` 0.2 over `main`'s backdrop. By day: a desert spaceport street at dusk (adobe walls and domes, arched doors, vaporators, a banded pod, two droids, twin suns). By night: a hyperspace jump.
 - **Themes:** `rebel` (light, accent `#c8501a`, background `#f3ead8`) and `empire` (dark, accent `#ff3b30`, background `#0c0e14`).
 
-**Cast (15, all in both modes):** Jedi Knight, Sith Lord, Rebel Pilot, Smuggler, Bounty Hunter, Stormtrooper, Wookiee, Protocol Droid, Astromech, Dark Lord, The Emperor, Rebel Princess, Ewok, Ball Droid, Power Droid. Each has a rare palette swap (10% chance) with its own name.
+**Cast (18, all in both modes):** Jedi Knight, Sith Lord, Rebel Pilot, Smuggler, Bounty Hunter, Stormtrooper, Wookiee, Protocol Droid, Astromech, Dark Lord, The Emperor, Rebel Princess, Ewok, Ball Droid, Power Droid, Grand Master, Mandalorian, Gungan. Each has a rare palette swap (10% chance) with its own name.
 
-**Ships:** X-wing (Jedi, Pilot, Princess, Astromech, Ball Droid), TIE fighter (Stormtrooper, Sith), Star Destroyer (Dark Lord), Death Star (Emperor), light fighter (everyone else).
+**Ships:** X-wing (Jedi, Grand Master, Pilot, Princess, Astromech, Ball Droid), TIE fighter (Stormtrooper, Sith), Star Destroyer (Dark Lord), Death Star (Emperor), light fighter (everyone else).
 
 ## How it behaves
 

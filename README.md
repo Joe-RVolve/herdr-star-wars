@@ -24,7 +24,7 @@ A strip above the terminals where every agent builds its own starfighter.
 ## What it adds
 
 - **The Hangar:** a sidebar strip where every agent is an animated pixel character. Click one to go to it.
-  - Cast (15, all in both modes): Jedi Knight, Sith Lord, Rebel Pilot, Smuggler, Bounty Hunter, Stormtrooper, Wookiee, Protocol Droid, Astromech, Dark Lord, The Emperor, Rebel Princess, Ewok, Ball Droid, Power Droid. A repeat swaps to an unused character.
+  - Cast (18, all in both modes): Jedi Knight, Sith Lord, Rebel Pilot, Smuggler, Bounty Hunter, Stormtrooper, Wookiee, Protocol Droid, Astromech, Dark Lord, The Emperor, Rebel Princess, Ewok, Ball Droid, Power Droid, Grand Master, Mandalorian, Gungan. A repeat swaps to an unused character.
   - **Working:** sabers swing, blasters fire, droids blink. The mood moves from "On patrol" to "In hyperspace" (10 min), "In the Outer Rim" (30 min) and "Beyond the Unknown Regions" (1 h).
   - **Idle:** eyes closed, "Standing by". **Blocked:** a red `!`, "Awaiting orders". **Done:** a medal, "Mission complete".
   - **Rare editions (10%):** Jedi Master, Sith Inquisitor, Gold Squadron Leader, The Gambler, Chrome Hunter, Shadow Trooper, Elder Wookiee, Silver Protocol Droid, Red Astromech.

@@ -11,15 +11,15 @@ test("every character gets a turn before anyone repeats", () => {
   assert.equal(new Set(taken).size, LIGHT_SIDE.length);
 });
 
-test("all 15 characters serve in either appearance before anyone repeats", () => {
+test("all 18 characters serve in either appearance before anyone repeats", () => {
   for (const dark of [false, true]) {
     const [get, set] = store();
     const list = Array.from({ length: ROSTER.length }, (_, i) => ({ address: "t" + i }));
     const { cast } = castFor(list, [], dark, get, set);
     assert.equal(new Set(Object.values(cast)).size, ROSTER.length);
   }
-  assert.equal(ROSTER.length, 15);
-  for (const hero of ["darklord", "emperor", "princess", "ewok", "balldroid", "powerdroid", "trooper"]) {
+  assert.equal(ROSTER.length, 18);
+  for (const hero of ["darklord", "emperor", "princess", "ewok", "balldroid", "powerdroid", "trooper", "yoda", "mandalorian", "gungan"]) {
     assert.ok(ROSTER.includes(hero), hero);
   }
 });

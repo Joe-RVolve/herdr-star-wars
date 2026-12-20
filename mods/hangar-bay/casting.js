@@ -1,21 +1,22 @@
 // Who each agent is. Shared with holonet-toast through shared state.
 
 export const LIGHT_SIDE = ["knight", "pilot", "smuggler", "hunter", "wookiee", "protocol", "astromech",
-  "princess", "ewok", "balldroid", "powerdroid"];
+  "princess", "ewok", "balldroid", "powerdroid", "yoda", "mandalorian", "gungan"];
 export const DARK_SIDE = ["sith", "trooper", "darklord", "emperor"];
-// Everyone serves in both appearances, so a big fleet repeats nobody until all 15 are cast.
+// Everyone serves in both appearances, so a big fleet repeats nobody until all 18 are cast.
 export const ROSTER = [...LIGHT_SIDE, ...DARK_SIDE];
 export const NAMES = {
   knight: "Jedi Knight", sith: "Sith Lord", pilot: "Rebel Pilot", smuggler: "Smuggler", hunter: "Bounty Hunter",
   trooper: "Stormtrooper", wookiee: "Wookiee", protocol: "Protocol Droid", astromech: "Astromech",
   darklord: "Dark Lord", emperor: "The Emperor", princess: "Rebel Princess", ewok: "Ewok", balldroid: "Ball Droid",
-  powerdroid: "Power Droid",
+  powerdroid: "Power Droid", yoda: "Grand Master", mandalorian: "Mandalorian", gungan: "Gungan",
 };
 export const RARE_NAMES = {
   knight: "Jedi Master", sith: "Sith Inquisitor", pilot: "Gold Squadron Leader", smuggler: "The Gambler",
   hunter: "Chrome Hunter", trooper: "Shadow Trooper", wookiee: "Elder Wookiee", protocol: "Silver Protocol Droid",
   astromech: "Red Astromech", darklord: "Chrome Dark Lord", emperor: "Crimson Emperor", princess: "Senator Princess",
   ewok: "Ewok Chief", balldroid: "Shadow Ball Droid", powerdroid: "Rusty Power Droid",
+  yoda: "Ancient Grand Master", mandalorian: "Gilded Mandalorian", gungan: "Gungan General",
 };
 export const RARE_CHANCE = 0.1;
 export const CAST_KEY = "hangar.cast";

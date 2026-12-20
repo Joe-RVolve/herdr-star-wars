@@ -80,6 +80,12 @@ POWER = ["." * 24] * 5 + [pad(r, 6) for r in [
     "..oooooooo..", ".oGGGGGGGGo.", ".oGkkGGkkGo.", ".oGGGGGGGGo.", "oGGGGGGGGGGo", "oGPPPPPPPPGo",
     "oGGGGGGGGGGo", "oGPPPPPPPPGo", "oGGGGGGGGGGo", "oGPPPPPPPPGo", "oGGGGGGGGGGo", ".oooooooooo.",
     "..oLo..oLo..", "..oLo..oLo..", ".ooLo..oLoo.", ".oooo..oooo."]] + ["." * 24] * 3
+YODA = ["..........", "..........", "...oooo...", "..oGGGGo..", "ooGgGGgGoo", "GGkGGGGkGG", "oGGGGGGGGo",
+        ".oGGmmGGo.", "..oGGGGo..", "...oRRo..."]
+MANDO = ["..oooooo..", ".oGGGGGGo.", "oGGGGGGGGo", "oGkkkkkkGo", "oGGGkkGGGo",
+         "oGGGkkGGGo", "oGgGkkGgGo", "oGGGGGGGGo", ".oGGGGGGo.", "..oooooo.."]
+GUNGAN = ["..kk..kk..", "..QQ..QQ..", ".oQQQQQQo.", "oQQQQQQQQo", "QQQqqqqQQQ",
+          "QQqqqqqqQQ", "QQ.qqqq.QQ", "QQ......QQ", "QQ......QQ", "Q........Q"]
 FORCE_ARM = [(18, 13, "o"), (19, 13, "o"), (18, 14, "A"), (19, 14, "A"), (20, 14, "j"), (18, 15, "o"), (19, 15, "o")]
 FORCE_1 = [(21, 13, "Z"), (22, 14, "U"), (23, 13, "Z"), (21, 15, "U"), (22, 16, "Z")]
 FORCE_2 = [(21, 14, "U"), (22, 13, "Z"), (23, 15, "U"), (22, 15, "Z"), (23, 12, "U")]
@@ -174,7 +180,16 @@ CHARS = {
                          "K": "#55555f"}, "lights"),
     "powerdroid": (POWER, {**BASE, "G": "#8a8f7a", "P": "#55585f", "L": "#55585f", "k": "#1b1b22", "K": "#3a3a40"},
                    "lights"),
+    "yoda": humanoid(YODA, {"G": "#8aa85a", "g": "#a8c47a", "k": "#1b1b22", "K": "#5a7a3a", "m": "#5a7a3a",
+                            "R": "#c8b48a", "T": "#c8b48a", "A": "#8a6a48", "b": "#6a4a2a", "j": "#8aa85a",
+                            "L": "#8a6a48", "B": "#5a3a1e", "i": "#b8bcc8"}, "saber"),
+    "mandalorian": humanoid(MANDO, {"G": "#b8bcc8", "g": "#8a8f9a", "k": "#141418", "K": "#55585f", "T": "#9aa0aa",
+                                    "A": "#6a5a48", "b": "#5a3a1e", "j": "#3a3a40", "L": "#6a6a5a", "B": "#3a3a30"}, "gun"),
+    "gungan": humanoid(GUNGAN, {"Q": "#e0a060", "q": "#c8884a", "k": "#1b1b22", "K": "#8a5a30", "T": "#8a7a5a",
+                                "A": "#e0a060", "b": "#5a4a3a", "j": "#e0a060", "L": "#6a5a3a", "B": "#c8884a",
+                                "g": "#7a5a3a", "n": "#6ab8ff"}, "bow"),
 }
+CHARS["yoda"] = (build(YODA, TORSO, ROBE_LEGS), CHARS["yoda"][1], "saber")
 CHARS["darklord"] = (put(build(DARKLORD, TORSO, ROBE_LEGS), [(10, 14, "!"), (11, 14, "Z"), (12, 14, "y")]),
                      CHARS["darklord"][1], "saber")
 CHARS["emperor"] = (build(HOOD, TORSO, ROBE_LEGS), CHARS["emperor"][1], "force")
@@ -185,7 +200,7 @@ CHARS["wookiee"] = (put(CHARS["wookiee"][0], [(9, 12, "q"), (10, 13, "q"), (11, 
                     {**CHARS["wookiee"][1], "q": "#2a2a30"}, "bow")
 CHARS["sith"] = (build(HOOD, TORSO, ROBE_LEGS), CHARS["sith"][1], "saber")
 
-SABER = {"knight": ("#4aa8ff", "#c8e6ff"), "sith": ("#ff2a2a", "#ffc0c0"), "darklord": ("#ff2a2a", "#ffc0c0")}
+SABER = {"knight": ("#4aa8ff", "#c8e6ff"), "sith": ("#ff2a2a", "#ffc0c0"), "darklord": ("#ff2a2a", "#ffc0c0"), "yoda": ("#5ae05a", "#d0ffd0")}
 BOLTS = {"X": "#ff5a3a", "x": "#ffc8a0"}
 
 # Rare editions: palette swaps.
@@ -206,6 +221,9 @@ RARE = {
     "ewok": {"E": "#d8d0c0", "F": "#4a3a2a", "T": "#4a3a2a", "A": "#3a2a1a"},
     "balldroid": {"O": "#2a2a30", "W": "#3a3a42", "P": "#d8402a"},
     "powerdroid": {"G": "#a8603a", "P": "#6a3a20"},
+    "yoda": {"T": "#ece6d8", "A": "#c8c0b0", "L": "#c8c0b0", "R": "#ece6d8", "saber": ("#4aa8ff", "#c8e6ff")},
+    "mandalorian": {"G": "#d8b040", "g": "#a8801a", "T": "#d8b040"},
+    "gungan": {"Q": "#7a9ac8", "q": "#5a7aa8", "A": "#7a9ac8", "j": "#7a9ac8", "B": "#5a7aa8", "T": "#6a5a8a"},
 }
 
 

@@ -20,12 +20,13 @@ STAGES = 6
 SHIP_OF = {"knight": "xwing", "pilot": "xwing", "princess": "xwing", "astromech": "xwing", "balldroid": "xwing",
            "trooper": "tie", "sith": "tie", "darklord": "destroyer", "emperor": "deathstar",
            "smuggler": "fighter", "hunter": "fighter", "wookiee": "fighter", "ewok": "fighter",
-           "protocol": "fighter", "powerdroid": "fighter"}
+           "protocol": "fighter", "powerdroid": "fighter",
+           "yoda": "xwing", "mandalorian": "fighter", "gungan": "fighter"}
 # Paint per character.
 STRIPE = {"knight": "#4a88d8", "sith": "#d83a2a", "pilot": "#e06a1e", "smuggler": "#c89a5a", "hunter": "#5f7a4a",
           "trooper": "#6a6a72", "wookiee": "#8a5a2a", "protocol": "#e0b040", "astromech": "#2f5fb8",
           "darklord": "#2a2a30", "emperor": "#8a1a1a", "princess": "#b8a8d8", "ewok": "#7a5a3a", "balldroid": "#e8782a",
-          "powerdroid": "#8a8f7a"}
+          "powerdroid": "#8a8f7a", "yoda": "#8aa85a", "mandalorian": "#9aa0aa", "gungan": "#e0a060"}
 COLORS = {"o": "#1c1e26", "h": "#d4d8e0", "H": "#a8adb8", "w": "#b8bcc8", "e": "#55585f", "n": "#33353c",
           "c": "#3a6a9a", "C": "#9cc8f0", "f": "#e0b030", "F": "#3a3a40", "G": "#bfe4ff", "g": "#6ab8ff",
           "d": "#3a3d48", "y": "#ffe08a", "Z": "#7aff7a", "z": "#d0ffd0"}

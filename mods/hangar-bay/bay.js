@@ -55,5 +55,6 @@ export const SHIP_OF = {
   knight: "xwing", pilot: "xwing", princess: "xwing", astromech: "xwing", balldroid: "xwing",
   trooper: "tie", sith: "tie", darklord: "destroyer", emperor: "deathstar",
   smuggler: "fighter", hunter: "fighter", wookiee: "fighter", ewok: "fighter", protocol: "fighter", powerdroid: "fighter",
+  yoda: "xwing", mandalorian: "fighter", gungan: "fighter",
 };
 export const shipNameOf = (hero) => SHIP_NAME[SHIP_OF[hero] ?? "fighter"];

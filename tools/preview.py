@@ -41,36 +41,44 @@ def paste(c, src, x0, y0):
         c.buf[((y0 + y) * c.w + x0) * 3:((y0 + y) * c.w + x0 + src.w) * 3] = src.buf[y * src.w * 3:(y + 1) * src.w * 3]
 
 
-def main():
-    c = Canvas(PW, PH, rgb("#f3ead8"))
+THEMES = {
+    "day": {"bg": "#f3ead8", "side": "#efe4cf", "list": "#d8ccb4", "ink": "#5a4a3a", "idle": "#b8ae9c", "veil": "#f3ead8"},
+    "night": {"bg": "#0c0e14", "side": "#11141c", "list": "#2a2f3c", "ink": "#c8ccd8", "idle": "#4a4f5c", "veil": "#0c0e14"},
+}
+
+
+def main(mode="day"):
+    th = THEMES[mode]
+    c = Canvas(PW, PH, rgb(th["bg"]))
     table = sprites.all_sprites()
     # Sidebar: the Hangar, all 15 characters in their poses.
-    rect(c, 0, 0, SIDE, PH, rgb("#efe4cf"))
+    rect(c, 0, 0, SIDE, PH, rgb(th["side"]))
     cast = ["protocol-work", "pilot", "hunter-idle", "knight-work-2", "princess", "astromech-work", "powerdroid",
             "smuggler-done", "wookiee-work", "trooper-blocked", "emperor-work", "sith-idle", "ewok-work-2",
-            "darklord-work", "balldroid"]
+            "darklord-work", "balldroid", "yoda-work-2", "mandalorian-idle", "gungan-work"]
     for i, key in enumerate(cast):
         grid, pal = table[key]
-        x, y = 24 + (i % 5) * 54, 60 + (i // 5) * 70
+        x, y = 24 + (i % 5) * 54, 50 + (i // 5) * 66
         stamp(c, grid, pal, x, y, 2)
         bar = {"blocked": "#c8501a", "done": "#3a8a4a", "work": "#2f5fb8"}
-        tone = next((v for k, v in bar.items() if k in key), "#b8ae9c")
+        tone = next((v for k, v in bar.items() if k in key), th["idle"])
         rect(c, x + 12, y + 52, x + 36, y + 56, rgb(tone))
     for k in range(7):  # list rows below, as plain bars
-        rect(c, 24, 300 + k * 44, 24 + 180 - (k * 23) % 70, 312 + k * 44, rgb("#d8ccb4"))
+        rect(c, 24, 340 + k * 44, 24 + 180 - (k * 23) % 70, 352 + k * 44, rgb(th["list"]))
     # Main: the day scene behind see-through terminals.
-    scene = backdrop.day(PW - SIDE, PH - BAY_H, s=(PW - SIDE) / backdrop.W * 1.4)
+    make = backdrop.day if mode == "day" else backdrop.night
+    scene = make(PW - SIDE, PH - BAY_H, s=(PW - SIDE) / backdrop.W * 1.4)
     paste(c, scene, SIDE, BAY_H)
-    rect(c, SIDE, BAY_H, PW, PH, rgb("#f3ead8"), 0.2)
-    rect(c, SIDE, BAY_H, PW, BAY_H + 40, rgb("#efe4cf"), 0.85)
+    rect(c, SIDE, BAY_H, PW, PH, rgb(th["veil"]), 0.2)
+    rect(c, SIDE, BAY_H, PW, BAY_H + 40, rgb(th["side"]), 0.85)
     for k, wdt in enumerate((420, 610, 380, 700, 300, 520)):  # terminal lines, no real text
-        rect(c, SIDE + 30, BAY_H + 80 + k * 34, SIDE + 30 + wdt, BAY_H + 94 + k * 34, rgb("#5a4a3a"), 0.55)
+        rect(c, SIDE + 30, BAY_H + 80 + k * 34, SIDE + 30 + wdt, BAY_H + 94 + k * 34, rgb(th["ink"]), 0.55)
     # Top: the Hangar Bay strip, one bay per state.
     strip = backdrop.bay(PW - SIDE, BAY_H)
     paste(c, strip, SIDE, 0)
-    bays = [("trooper", "help-2", 2, "#ff5a4a", 0.30), ("pilot", "fix-2", 3, "#6ab8ff", 0.55),
+    bays = [("trooper", "help-2", 2, "#ff5a4a", 0.30), ("yoda", "fix-2", 3, "#6ab8ff", 0.55),
             ("darklord", "fix", 2, "#6ab8ff", 0.40), ("emperor", "done", 5, "#7ad08a", 1.0),
-            ("wookiee", "fix-2", 1, "#6ab8ff", 0.15), ("sith", "fix", 4, "#6ab8ff", 0.80)]
+            ("mandalorian", "fix-2", 1, "#6ab8ff", 0.15), ("sith", "fix", 4, "#6ab8ff", 0.80)]
     bw = (PW - SIDE - 20) // len(bays)
     for i, (hero, pose, stage, color, prog) in enumerate(bays):
         x0 = SIDE + 14 + i * bw
@@ -94,9 +102,11 @@ def main():
         rect(c, x0, 150, x0 + bw - 70, 156, rgb("#55596a"))
         rect(c, x0, 150, x0 + int((bw - 70) * prog), 156, rgb(color))
         rect(c, x0, 132, x0 + 70, 140, rgb("#c8ccd8"), 0.8)
-    write_png(os.path.join(ROOT, "preview.png"), PW, PH, c.rows())
-    print("ok preview.png", file=sys.stderr)
+    name = "preview.png" if mode == "day" else "preview-night.png"
+    write_png(os.path.join(ROOT, name), PW, PH, c.rows())
+    print("ok", name, file=sys.stderr)
 
 
 if __name__ == "__main__":
-    main()
+    main("day")
+    main("night")

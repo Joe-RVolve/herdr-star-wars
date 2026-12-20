@@ -4,6 +4,8 @@ A Star Wars look for Herdr, built on top of Herdr Power Tools. Every agent is a 
 
 ![Star Wars](preview.png)
 
+![Star Wars at night](preview-night.png)
+
 **Needs [Herdr Power Tools](https://github.com/stefanoginella/herdr-powertools) installed first.** This layout is `herdr-powertools.json` with Star Wars pieces added, so it uses Power Tools' mods (`spaces-sidebar`, `mark-agents-unread`, `file-explorer`, `git-panel`, `hide-names`, `toast-names` and the rest).
 
 ## What you see

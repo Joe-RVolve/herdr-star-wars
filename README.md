@@ -6,7 +6,9 @@ Inspired by [herdr-middle-earth](https://github.com/joaovitorwoliveira/herdr-mid
 
 > Unofficial fan project, not affiliated with or endorsed by Lucasfilm or Disney. See [NOTICE](NOTICE).
 
-![Preview](preview.png)
+![Preview: day](preview.png)
+
+![Preview: night, in hyperspace](preview-night.png)
 
 **Install [Herdr Power Tools](https://github.com/stefanoginella/herdr-powertools) first.** Then clone this repo and run `./install.sh`.
 

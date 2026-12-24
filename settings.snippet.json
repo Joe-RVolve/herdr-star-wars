@@ -1,7 +1,7 @@
 {
   "sounds": {
     "enabled": true,
-    "done": "mods/hangar/sounds/done.mp3",
-    "blocked": "mods/hangar/sounds/blocked.mp3"
+    "done": "mods/hangar/sounds/done-hyperspace.mp3",
+    "blocked": "mods/hangar/sounds/blocked-blaster.mp3"
   }
 }

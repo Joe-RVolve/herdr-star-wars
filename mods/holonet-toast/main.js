@@ -49,6 +49,36 @@ const toastTerminal = (p) => (AGENT_TOAST.test(p.title ?? "") && p.action?.name 
 
 // asks: a "finished" agent whose last reply is a question for you (attention.js) gets the
 // "needs you" pose and words, and its own alarm.
+// The Grand Master speaks in his own order, and never the same way twice in a row.
+const YODA = {
+  done: [
+    (n) => `Done, this task is. Rest now, ${n} may`,
+    (n) => `Finished, ${n} has. Good work, this is`,
+    (n) => `Complete, the mission is. Proud, ${n} is`,
+    (n) => `Hmm. Done already? Quick, ${n} was`,
+    (n) => `Built, the ship is. Fly now, it will`,
+  ],
+  blocked: [
+    (n) => `Your OK, ${n} needs. Wait, it will`,
+    (n) => `Stuck, ${n} is. Help, you must`,
+    (n) => `Permission, ${n} seeks. Hmm`,
+    (n) => `Blocked, the path is. Open it, only you can`,
+  ],
+  ask: [
+    (n) => `A question, ${n} has. Answer, you must`,
+    (n) => `Choose, you must. Waiting, ${n} is`,
+    (n) => `Hmm. Your answer, ${n} seeks`,
+    (n) => `Decide, a Jedi must. Waiting on you, ${n} is`,
+    (n) => `Patient, ${n} is. But forever? No`,
+  ],
+};
+// One pick per toast: the same toast keeps its line through every redraw.
+function pick(lines, seed) {
+  let h = 0;
+  for (const c of String(seed)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return lines[h % lines.length];
+}
+
 function heroToast(p, asks) {
   const event = AGENT_TOAST.exec(p.title ?? "");
   const terminal = toastTerminal(p);
@@ -58,7 +88,8 @@ function heroToast(p, asks) {
   const pose = question ? "blocked" : POSE[event[2]];
   const what = question ? `${event[1]} has a question for you` : event[1];
   return {
-    title: LINES[who.hero]?.[pose]?.(who.name) ?? `${who.name}: ${question ? "asks you" : event[2]}`,
+    title: (who.hero === "yoda" ? pick(YODA[question ? "ask" : pose], `${p.overlay ?? ""}${terminal}${p.title}`)(who.name) : null)
+      ?? LINES[who.hero]?.[pose]?.(who.name) ?? `${who.name}: ${question ? "asks you" : event[2]}`,
     body: p.body ? `${what} · ${p.body}` : what,
     icon: `mods/hangar/sprites/${who.sprite}-${pose}.svg`,
     banner: `mods/hangar/banners/${who.sprite}-${pose}.png`,
@@ -96,8 +127,9 @@ export default class Toast extends View {
       let asks = false;
       try { const r = await hc(["read", terminal]); asks = r.code === 0 && asksYou(r.stdout); } catch {}
       this.asks = asks;
-      if (asks) playSound("blocked");
       this.banner(asks);
+      // Herdr already plays the "done" jump; the saber follows it, so a question sounds different.
+      if (asks) { await task.sleep(1100); playSound("mods/hangar/sounds/ask-saber.mp3"); }
       task.notify();
     });
   }

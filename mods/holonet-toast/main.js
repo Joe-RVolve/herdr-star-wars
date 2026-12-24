@@ -14,7 +14,8 @@
 
 import { View, div, image } from "gpui-kit";
 import { v_flex, h_flex } from "gpui-base";
-import { props, closeOverlay, run, theme, shared, spaces, machines, panes, terminals, agents, home, exec, window, appHome, checking } from "herdr";
+import { props, closeOverlay, run, theme, shared, spaces, machines, panes, terminals, agents, home, exec, window, appHome, checking, hc, playSound } from "herdr";
+import { asksYou } from "./attention.js";
 import { heroOf as castOf } from "./casting.js";
 // names: made-up names while shared `names.hidden` is on.
 import * as alias from "./alias.js";
@@ -44,15 +45,21 @@ const LINES = {
   gungan: { done: (n) => `${n}: wesa done! Bombad`, blocked: (n) => `${n}: meesa need yousa help` },
 };
 
-function heroToast(p) {
+const toastTerminal = (p) => (AGENT_TOAST.test(p.title ?? "") && p.action?.name === "agent.focus" ? p.action.args?.terminal : null);
+
+// asks: a "finished" agent whose last reply is a question for you (attention.js) gets the
+// "needs you" pose and words, and its own alarm.
+function heroToast(p, asks) {
   const event = AGENT_TOAST.exec(p.title ?? "");
-  const terminal = p.action?.name === "agent.focus" ? p.action.args?.terminal : null;
+  const terminal = toastTerminal(p);
   const who = event && terminal ? castOf(terminal, shared) : null;
   if (!who) return null;
-  const pose = POSE[event[2]];
+  const question = asks && event[2] === "finished";
+  const pose = question ? "blocked" : POSE[event[2]];
+  const what = question ? `${event[1]} has a question for you` : event[1];
   return {
-    title: LINES[who.hero]?.[pose]?.(who.name) ?? `${who.name}: ${event[2]}`,
-    body: p.body ? `${event[1]} · ${p.body}` : event[1],
+    title: LINES[who.hero]?.[pose]?.(who.name) ?? `${who.name}: ${question ? "asks you" : event[2]}`,
+    body: p.body ? `${what} · ${p.body}` : what,
     icon: `mods/hangar/sprites/${who.sprite}-${pose}.svg`,
     banner: `mods/hangar/banners/${who.sprite}-${pose}.png`,
   };
@@ -79,11 +86,27 @@ const DOT = { error: "blocked", warning: "working", success: "done", info: "acce
 
 export default class Toast extends View {
   // init, not render: from another macOS Space the window may not draw, so render may not run.
-  init() {
-    const w = window();
-    if (checking() || !w || w.active) return;
+  init(_props, cx) {
+    if (checking()) return;
     const raw = props() ?? {};
-    const hero = heroToast(raw);
+    const terminal = toastTerminal(raw);
+    if (!terminal || !/ finished$/.test(raw.title ?? "")) return this.banner(false);
+    // A finished agent may have finished on a question: read its screen before speaking.
+    cx.spawn(async (task) => {
+      let asks = false;
+      try { const r = await hc(["read", terminal]); asks = r.code === 0 && asksYou(r.stdout); } catch {}
+      this.asks = asks;
+      if (asks) playSound("blocked");
+      this.banner(asks);
+      task.notify();
+    });
+  }
+
+  banner(asks) {
+    const w = window();
+    if (!w || w.active) return;
+    const raw = props() ?? {};
+    const hero = heroToast(raw, asks);
     // Names stay hidden on the system banner too while Hide Names is on.
     if (shared("names.hidden") === true && !hero) return;
     const p = { ...raw, ...hero };
@@ -93,7 +116,7 @@ export default class Toast extends View {
   render(cx) {
     const t = theme();
     const raw = props() ?? {};
-    const hero = heroToast(raw);
+    const hero = heroToast(raw, this.asks);
     const p = { ...raw, ...hero };
     const login = /^([a-z0-9][a-z0-9_.-]{0,31}) needs login; run hc machine login \1$/.exec(p.body ?? "");
     const command = login ? `hc machine login ${login[1]}` : null;

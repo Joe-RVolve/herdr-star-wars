@@ -33,6 +33,7 @@ A strip above the terminals where every agent builds its own starfighter.
   - The Dock icon shows how many agents are waiting for you.
 - **Themes:** `rebel` (light, desert sand and flight-suit orange) and `empire` (dark, deep space and saber red).
 - **Backdrop:** a desert spaceport street at dusk by day (adobe domes, arched doors, droids, twin suns); the jump to hyperspace by night. The Hangar swaps them when the Mac changes appearance.
+- **Needs you vs finished:** an agent that ends its turn on a question counts as **needs you**, the same as one stopped at a permission prompt. Herdr calls both "done", so the hangar reads the last reply (`attention.js`): a "Your answer:" marker, a final question, or a recap that says you act next. The sidebar, bay title and dock badge count "N need you · N finished · N working", needs first. A question gets the alarm sound and a "has a question" toast. The bay tooltip counts permission stops per agent.
 - **Holonet toasts:** "finished" and "needs you" toasts speak in the character's voice with its sprite. Hide Names still works.
 - **Sounds:** droid chirps when an agent is done, a two-tone alarm when one needs you.
 

@@ -40,22 +40,12 @@
             "divider": null
           },
           "main": {
-            "background": "chrome",
             "content": {
               "pane": {
                 "gap": 4,
                 "border": {
                   "width": 1,
                   "color": "border"
-                },
-                "corners": {
-                  "radii": [
-                    11,
-                    11,
-                    11,
-                    11
-                  ],
-                  "outside": "chrome"
                 }
               }
             }
@@ -82,22 +72,12 @@
             "divider": null
           },
           "main": {
-            "background": "chrome",
             "content": {
               "pane": {
                 "gap": 8,
                 "border": {
                   "width": 1,
                   "color": "border"
-                },
-                "corners": {
-                  "radii": [
-                    11,
-                    11,
-                    11,
-                    11
-                  ],
-                  "outside": "chrome"
                 }
               }
             }
@@ -124,22 +104,12 @@
             "divider": null
           },
           "main": {
-            "background": "chrome",
             "content": {
               "pane": {
                 "gap": 12,
                 "border": {
                   "width": 1,
                   "color": "border"
-                },
-                "corners": {
-                  "radii": [
-                    11,
-                    11,
-                    11,
-                    11
-                  ],
-                  "outside": "chrome"
                 }
               }
             }

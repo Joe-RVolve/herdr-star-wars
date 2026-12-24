@@ -48,6 +48,30 @@ It copies the mods, themes, backdrop and layout into `~/.config/herdr-app`, merg
 
 Optional, for macOS banners with the character when Herdr is in the background: `brew install terminal-notifier`, then open its app once.
 
+## Herdr on a phone
+
+Two ways in. The layout itself does not change: the phone sees the same agents.
+
+**Herdr app (home Wi-Fi).** The official iPhone and Android app talks to `herdr-core` over SSH.
+
+1. On the Mac, turn on System Settings → General → Sharing → **Remote Login**.
+2. In the app, add a machine: the Mac's local name (`<name>.local`) or its LAN IP, your Mac user, port 22.
+3. Tap **Copy phone's public key** and add that line to `~/.ssh/authorized_keys` on the Mac.
+
+A Cloudflare address does not work in the app: it needs plain SSH. Away from home it needs a VPN such as Tailscale.
+
+**Web relay (anywhere).** [herdr-remote](https://github.com/dcolinmorgan/herdr-remote) serves Herdr as a web page over a Cloudflare tunnel. Use a **named tunnel** behind **Cloudflare Access**, not a quick tunnel: the address stays fixed and nobody reaches the relay without your login.
+
+1. `cloudflared tunnel login`, then pick your domain.
+2. In Zero Trust, add a self-hosted Access app for `herdr.<your-domain>` with an Allow policy for your email only. Do this before the tunnel goes live.
+3. `cloudflared tunnel create herdr-relay` and `cloudflared tunnel route dns herdr-relay herdr.<your-domain>`.
+4. Write `~/.cloudflared/config-herdr.yml` pointing `herdr.<your-domain>` at `http://localhost:8375`.
+5. In `~/.config/herdr-remote/config.env`: `HERDR_BACKEND=hc`, `HERDR_TUNNEL_MODE=named`, `HERDR_TUNNEL_NAME=herdr-relay`, `HERDR_RELAY_HOST=127.0.0.1`. Keep `HERDR_RELAY_TOKEN` in `secrets.env` (mode 600).
+6. Run `relay/start.sh` from a LaunchAgent with `RunAtLoad` and `KeepAlive` so it starts with the Mac.
+7. Open `https://herdr.<your-domain>/?token=…` on the phone once (a QR code from `qrencode` is easiest), log in through Access, then Add to Home Screen.
+
+Relay access is keyboard access to every agent. Never share the token or put it in a repo.
+
 ## Editing
 
 ```sh
